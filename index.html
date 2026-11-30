@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Adventure Game</title>
+  <!-- Optional playful font; the game still works offline with fallback fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Decorative background (hidden from screen readers) -->
+  <div class="decor" aria-hidden="true">
+    <span style="left:6%;top:10%">☁️</span><span style="left:80%;top:6%">☁️</span>
+    <span style="left:12%;top:72%">⭐</span><span style="left:88%;top:60%">⭐</span>
+    <span style="left:4%;top:42%">➕</span><span style="left:92%;top:30%">✖️</span>
+    <span style="left:70%;top:86%">➖</span><span style="left:30%;top:90%">➗</span>
+  </div>
+
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <button id="sound-btn" class="sound-btn" type="button" aria-label="Turn sound on or off">🔊</button>
+
+  <main class="game">
+
+    <!-- 1. HOME SCREEN -->
+    <section id="home-screen" class="card screen">
+      <div class="hero" aria-hidden="true">🚀</div>
+      <h1>Math Adventure Game 🚀</h1>
+      <p class="subtitle">Learn Math, Play &amp; Have Fun!</p>
+
+      <h2>1. Pick an operation</h2>
+      <div class="choices" id="operation-choices">
+        <button type="button" class="choice op" data-operation="addition">Addition (+)</button>
+        <button type="button" class="choice op" data-operation="subtraction">Subtraction (−)</button>
+        <button type="button" class="choice op" data-operation="multiplication">Multiplication (×)</button>
+        <button type="button" class="choice op" data-operation="division">Division (÷)</button>
+      </div>
+
+      <h2>2. Pick a level</h2>
+      <div class="choices three" id="difficulty-choices">
+        <button type="button" class="choice level selected" data-difficulty="easy">🌱 Easy</button>
+        <button type="button" class="choice level" data-difficulty="medium">🔥 Medium</button>
+        <button type="button" class="choice level" data-difficulty="hard">⚡ Hard</button>
+      </div>
+
+      <p id="home-message" class="home-message" role="alert"></p>
+      <button id="start-btn" type="button" class="btn start">Start Game</button>
+    </section>
+
+    <!-- 2. GAME SCREEN -->
+    <section id="game-screen" class="card screen hidden">
+      <div class="top-row">
+        <span id="question-count" class="pill">⭐ Question 1 of 10</span>
+        <span id="score" class="pill score">Score: 0</span>
+        <span id="timer" class="pill timer">⏰ 30</span>
+      </div>
+
+      <div class="progress" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+
+      <p id="question" class="question">8 + 5 = ?</p>
+
+      <input id="answer-input" class="answer-input" type="number" inputmode="numeric"
+             placeholder="Enter Answer" aria-label="Your answer">
+      <button id="check-btn" type="button" class="btn check">Check Answer</button>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <button id="next-btn" type="button" class="btn next hidden">Next Question ➡️</button>
+    </section>
+
+    <!-- 3. RESULTS SCREEN -->
+    <section id="results-screen" class="card screen hidden">
+      <div class="hero" aria-hidden="true">🎉</div>
+      <h1>Game Over!</h1>
+      <div id="stars" class="stars" aria-label="Star rating"></div>
+      <p id="final-score" class="final-score">0 / 10</p>
+      <p id="final-message" class="final-message"></p>
+
+      <div class="stats">
+        <div class="stat"><strong id="percent">0%</strong><span>Percentage</span></div>
+        <div class="stat good"><strong id="correct-count">0</strong><span>Correct</span></div>
+        <div class="stat bad"><strong id="wrong-count">0</strong><span>Incorrect / Unanswered</span></div>
+      </div>
+
+      <button id="play-again-btn" type="button" class="btn start">Play Again 🔁</button>
+      <button id="home-btn" type="button" class="btn secondary">Back to Home 🏠</button>
+    </section>
+
+  </main>
+</body>
+</html>
